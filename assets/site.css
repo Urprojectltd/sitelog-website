@@ -227,6 +227,21 @@ p {
   font-size: 1rem;
   border-radius: 0.65rem;
 }
+/* The second button in the header: the sign-in to the office version. */
+.btn--ghost {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.btn--ghost:hover {
+  background: var(--concrete);
+  color: var(--ink);
+}
+@media (max-width: 46rem) {
+  .btn--ghost {
+    display: none;
+  }
+}
 
 /* Official store badges. Artwork is unchanged; height is shared so the
    pair matches, and the gap is the required clear space. */
@@ -1294,4 +1309,59 @@ p {
   .nav {
     gap: 0.6rem;
   }
+}
+
+/* ------------------------------------------------- Screens of the desk */
+
+/* A capture of the office version in a browser: the real screen, with the
+   rail, in a thin frame on the page. Two side by side where the page has
+   room, one above the other where it has not. */
+.screen {
+  margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
+}
+.screen__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+  box-shadow: 0 0 0 1px rgba(10, 18, 56, 0.14), 0 1.5rem 3rem -1.5rem rgba(10, 18, 56, 0.45);
+  background: var(--paper);
+}
+.screen__cap {
+  margin: 0.8rem 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  max-width: 44rem;
+}
+.screens {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+@media (min-width: 58rem) {
+  .screens {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+.schedule--wide {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+@media (min-width: 58rem) {
+  .schedule--wide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+    border-top: 0;
+  }
+  .schedule--wide .schedule__row {
+    grid-template-columns: 1fr;
+    border-top: 2px solid var(--ink);
+    border-bottom: 0;
+    align-content: start;
+  }
+}
+.band__note {
+  margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
+  max-width: 44rem;
+  color: var(--ink-soft);
 }
